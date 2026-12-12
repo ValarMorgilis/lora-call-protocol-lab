@@ -1,0 +1,33 @@
+# QLoRA-конфиг v2: тот же датасет и LoRA, но больше эпох и выше lr —
+# проверка гипотезы «модель недообучилась и консервативна по deadlines» (v1: 2 эпохи, lr 2e-4,
+# eval_loss 0.795, deadline_accuracy 0.051, ref=55 сроков против pred=21).
+# Всё остальное идентично v1, чтобы сравнение было честной абляцией.
+
+model:
+  path: "D:\\LLM\\LLM_models\\Qwen2.5-7B-Instruct"
+  gpu: 0
+  max_length: 2048
+
+data:
+  train: "D:\\LLM\\data\\lora-lab\\dataset\\train.jsonl"
+  eval: "D:\\LLM\\data\\lora-lab\\dataset\\eval.jsonl"
+  system_prompt: "Ты — ассистент, составляющий структурированный протокол звонка по расшифровке."
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: all-linear
+
+training:
+  epochs: 3
+  learning_rate: 3.0e-4
+  batch_size: 1
+  grad_accum: 8
+  warmup_ratio: 0.03
+  weight_decay: 0.01
+  seed: 42
+  logging_every: 5
+
+output:
+  dir: "D:\\LLM\\data\\lora-lab\\adapters\\qwen25_7b_v2"

@@ -100,6 +100,13 @@ def test_field_metrics() -> None:
     check("агрегат: json_valid_rate = 2/3", abs(agg["json_valid_rate"] - 2 / 3) < 1e-9)
     check("агрегат: summary средняя F1 > 0.7", agg["fields"]["summary"]["mean_f1"] > 0.7)
 
+    # сроки: семантическое сравнение, а не посимвольное
+    check("deadline: «до пятницы» ≈ «пятница»", fm._deadline_equal("до пятницы", "пятница"))
+    check("deadline: оба null", fm._deadline_equal("", ""))
+    check("deadline: null vs срок — не равны", not fm._deadline_equal("", "пятница"))
+    check("deadline: разные сроки не равны", not fm._deadline_equal("завтра", "в следующем году"))
+    check("deadline: перестановка слов", fm._deadline_equal("пятница до обеда", "до обеда пятница"))
+
 
 def test_llm_judge_pipeline() -> None:
     pair = {"id": "t1", "transcript": "Расшифровка звонка ...",

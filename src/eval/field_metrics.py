@@ -96,6 +96,56 @@ def _soft_match_f1(pred_items: list[str], ref_items: list[str], threshold: float
             "matched": matched, "pred_count": len(pred_items), "ref_count": len(ref_items)}
 
 
+def _close_token(a: str, b: str) -> bool:
+    """Слова «почти равны»: точное совпадение или высокая посимвольная близость.
+
+    Ловит морфологию: «пятницы» ≈ «пятница», «октябре» ≈ «октября».
+    """
+    if a == b:
+        return True
+    if len(a) >= 3 and len(b) >= 3 and SequenceMatcher(None, a, b).ratio() >= 0.8:
+        return True
+    return False
+
+
+def _tokens_covered(small: set[str], big: set[str]) -> bool:
+    """Все слова меньшего набора находят себе пару в большем (инъективно)."""
+    used: set[str] = set()
+    for token in small:
+        for candidate in big:
+            if candidate not in used and _close_token(token, candidate):
+                used.add(candidate)
+                break
+        else:
+            return False
+    return True
+
+
+def _deadline_equal(pd: str, rd: str) -> bool:
+    """Сроки совпадают по смыслу, а не посимвольно.
+
+    Точное сравнение было слишком строгим: «до пятницы» vs «пятница», «пятница до обеда»
+    vs «до обеда пятница» — один и тот же срок, но ratio/строки не совпадают. Правила:
+      - оба пустые (null) — совпадают;
+      - одна строка содержит другую;
+      - SequenceMatcher >= 0.8;
+      - все слова меньшего набора покрыты словами большего (с нечётким сравнением слов).
+    """
+    if not pd and not rd:
+        return True
+    if not pd or not rd:
+        return False
+    if pd == rd or pd in rd or rd in pd:
+        return True
+    if SequenceMatcher(None, pd, rd).ratio() >= 0.8:
+        return True
+    pt, rt = set(tokenize(pd)), set(tokenize(rd))
+    if not pt or not rt:
+        return False
+    small, big = (pt, rt) if len(pt) <= len(rt) else (rt, pt)
+    return _tokens_covered(small, big)
+
+
 def score_deadlines(pred_proto: dict, ref_proto: dict, threshold: float) -> dict:
     """Парим task'и по Jaccard; срок верен при равной нормализованной строке или обоих null."""
     def items(proto):
@@ -126,7 +176,7 @@ def score_deadlines(pred_proto: dict, ref_proto: dict, threshold: float) -> dict
         used_r.add(j)
         matched += 1
         pd, rd = pred_items[i][1], ref_items[j][1]
-        if pd == rd or (not pd and not rd) or SequenceMatcher(None, pd, rd).ratio() >= 0.8:
+        if _deadline_equal(pd, rd):
             deadline_ok += 1
 
     precision = matched / len(pred_items) if pred_items else (1.0 if not ref_items else 0.0)
