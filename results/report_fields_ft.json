@@ -1,0 +1,482 @@
+{
+  "threshold": 0.5,
+  "aggregate": {
+    "n_examples": 99,
+    "json_valid_rate": 1.0,
+    "schema_ok_rate": 1.0,
+    "fields": {
+      "deadlines": {
+        "count": 99,
+        "mean_task_f1": 0.6565656565656566,
+        "mean_deadline_accuracy": 0.050505050505050504
+      },
+      "decisions": {
+        "count": 99,
+        "mean_f1": 0.6379028379028379,
+        "mean_precision": 0.6675084175084175,
+        "mean_recall": 0.6414141414141414
+      },
+      "open_questions": {
+        "count": 99,
+        "mean_f1": 0.4922558922558923,
+        "mean_precision": 0.4932659932659933,
+        "mean_recall": 0.494949494949495
+      },
+      "participants": {
+        "count": 99,
+        "mean_f1": 0.6920875420875421,
+        "mean_precision": 0.6917508417508418,
+        "mean_recall": 0.6983164983164983
+      },
+      "summary": {
+        "count": 99,
+        "mean_f1": 0.49294055531774805,
+        "mean_precision": 0.51995119338708,
+        "mean_recall": 0.4762779792452591,
+        "mean_char_similarity": 0.2713890165739028
+      }
+    }
+  },
+  "per_example_head": [
+    {
+      "json_valid": true,
+      "schema_ok": true,
+      "errors": [],
+      "fields": {
+        "summary": {
+          "precision": 0.5277777777777778,
+          "recall": 0.475,
+          "f1": 0.5,
+          "char_similarity": 0.2735562310030395
+        },
+        "participants": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "pred_count": 3,
+          "ref_count": 3
+        },
+        "decisions": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "matched": 1,
+          "pred_count": 2,
+          "ref_count": 1
+        },
+        "open_questions": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "matched": 0,
+          "pred_count": 1,
+          "ref_count": 1
+        },
+        "deadlines": {
+          "task_precision": 0.0,
+          "task_recall": 0.0,
+          "task_f1": 0.0,
+          "deadline_accuracy": 0.0,
+          "matched": 0
+        }
+      },
+      "id": "duma_0355"
+    },
+    {
+      "json_valid": true,
+      "schema_ok": true,
+      "errors": [],
+      "fields": {
+        "summary": {
+          "precision": 0.5294117647058824,
+          "recall": 0.4090909090909091,
+          "f1": 0.46153846153846156,
+          "char_similarity": 0.622568093385214
+        },
+        "participants": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "pred_count": 2,
+          "ref_count": 2
+        },
+        "decisions": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "matched": 2,
+          "pred_count": 2,
+          "ref_count": 2
+        },
+        "open_questions": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "matched": 0,
+          "pred_count": 0,
+          "ref_count": 0
+        },
+        "deadlines": {
+          "task_precision": 1.0,
+          "task_recall": 1.0,
+          "task_f1": 1.0,
+          "deadline_accuracy": 0.0,
+          "matched": 1
+        }
+      },
+      "id": "dialogsum_0508"
+    },
+    {
+      "json_valid": true,
+      "schema_ok": true,
+      "errors": [],
+      "fields": {
+        "summary": {
+          "precision": 0.36585365853658536,
+          "recall": 0.2459016393442623,
+          "f1": 0.29411764705882354,
+          "char_similarity": 0.16744186046511628
+        },
+        "participants": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571,
+          "pred_count": 4,
+          "ref_count": 3
+        },
+        "decisions": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "matched": 1,
+          "pred_count": 2,
+          "ref_count": 1
+        },
+        "open_questions": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "matched": 0,
+          "pred_count": 1,
+          "ref_count": 1
+        },
+        "deadlines": {
+          "task_precision": 0.0,
+          "task_recall": 0.0,
+          "task_f1": 0.0,
+          "deadline_accuracy": 0.0,
+          "matched": 0
+        }
+      },
+      "id": "duma_0377"
+    },
+    {
+      "json_valid": true,
+      "schema_ok": true,
+      "errors": [],
+      "fields": {
+        "summary": {
+          "precision": 0.5,
+          "recall": 0.525,
+          "f1": 0.5121951219512195,
+          "char_similarity": 0.26929392446633826
+        },
+        "participants": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "pred_count": 2,
+          "ref_count": 2
+        },
+        "decisions": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "matched": 0,
+          "pred_count": 0,
+          "ref_count": 0
+        },
+        "open_questions": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "matched": 0,
+          "pred_count": 1,
+          "ref_count": 1
+        },
+        "deadlines": {
+          "task_precision": 1.0,
+          "task_recall": 1.0,
+          "task_f1": 1.0,
+          "deadline_accuracy": 0.0,
+          "matched": 0
+        }
+      },
+      "id": "dialogsum_0355"
+    },
+    {
+      "json_valid": true,
+      "schema_ok": true,
+      "errors": [],
+      "fields": {
+        "summary": {
+          "precision": 0.3125,
+          "recall": 0.30303030303030304,
+          "f1": 0.3076923076923077,
+          "char_similarity": 0.13479052823315119
+        },
+        "participants": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "pred_count": 2,
+          "ref_count": 2
+        },
+        "decisions": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "matched": 1,
+          "pred_count": 1,
+          "ref_count": 1
+        },
+        "open_questions": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "matched": 0,
+          "pred_count": 0,
+          "ref_count": 0
+        },
+        "deadlines": {
+          "task_precision": 1.0,
+          "task_recall": 1.0,
+          "task_f1": 1.0,
+          "deadline_accuracy": 0.0,
+          "matched": 0
+        }
+      },
+      "id": "dialogsum_0034"
+    },
+    {
+      "json_valid": true,
+      "schema_ok": true,
+      "errors": [],
+      "fields": {
+        "summary": {
+          "precision": 0.8461538461538461,
+          "recall": 0.7586206896551724,
+          "f1": 0.8,
+          "char_similarity": 0.6257088846880907
+        },
+        "participants": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "pred_count": 2,
+          "ref_count": 2
+        },
+        "decisions": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "matched": 0,
+          "pred_count": 1,
+          "ref_count": 1
+        },
+        "open_questions": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "matched": 1,
+          "pred_count": 1,
+          "ref_count": 1
+        },
+        "deadlines": {
+          "task_precision": 0.0,
+          "task_recall": 0.0,
+          "task_f1": 0.0,
+          "deadline_accuracy": 0.0,
+          "matched": 0
+        }
+      },
+      "id": "duma_0193"
+    },
+    {
+      "json_valid": true,
+      "schema_ok": true,
+      "errors": [],
+      "fields": {
+        "summary": {
+          "precision": 0.5185185185185185,
+          "recall": 0.45161290322580644,
+          "f1": 0.48275862068965514,
+          "char_similarity": 0.16377171215880892
+        },
+        "participants": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "pred_count": 2,
+          "ref_count": 2
+        },
+        "decisions": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "matched": 0,
+          "pred_count": 1,
+          "ref_count": 2
+        },
+        "open_questions": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "matched": 0,
+          "pred_count": 0,
+          "ref_count": 0
+        },
+        "deadlines": {
+          "task_precision": 0.0,
+          "task_recall": 0.0,
+          "task_f1": 0.0,
+          "deadline_accuracy": 0.0,
+          "matched": 0
+        }
+      },
+      "id": "dialogsum_0086"
+    },
+    {
+      "json_valid": true,
+      "schema_ok": true,
+      "errors": [],
+      "fields": {
+        "summary": {
+          "precision": 0.35135135135135137,
+          "recall": 0.24074074074074073,
+          "f1": 0.2857142857142857,
+          "char_similarity": 0.11290322580645161
+        },
+        "participants": {
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "f1": 0.4,
+          "pred_count": 2,
+          "ref_count": 3
+        },
+        "decisions": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "matched": 0,
+          "pred_count": 0,
+          "ref_count": 1
+        },
+        "open_questions": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "matched": 1,
+          "pred_count": 2,
+          "ref_count": 2
+        },
+        "deadlines": {
+          "task_precision": 1.0,
+          "task_recall": 1.0,
+          "task_f1": 1.0,
+          "deadline_accuracy": 0.0,
+          "matched": 0
+        }
+      },
+      "id": "taiga_dialogue_0014"
+    },
+    {
+      "json_valid": true,
+      "schema_ok": true,
+      "errors": [],
+      "fields": {
+        "summary": {
+          "precision": 0.39285714285714285,
+          "recall": 0.36666666666666664,
+          "f1": 0.3793103448275862,
+          "char_similarity": 0.08775981524249422
+        },
+        "participants": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "pred_count": 2,
+          "ref_count": 2
+        },
+        "decisions": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "matched": 0,
+          "pred_count": 1,
+          "ref_count": 0
+        },
+        "open_questions": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "matched": 0,
+          "pred_count": 0,
+          "ref_count": 1
+        },
+        "deadlines": {
+          "task_precision": 1.0,
+          "task_recall": 1.0,
+          "task_f1": 1.0,
+          "deadline_accuracy": 0.0,
+          "matched": 0
+        }
+      },
+      "id": "dialogsum_0265"
+    },
+    {
+      "json_valid": true,
+      "schema_ok": true,
+      "errors": [],
+      "fields": {
+        "summary": {
+          "precision": 0.3958333333333333,
+          "recall": 0.5,
+          "f1": 0.4418604651162791,
+          "char_similarity": 0.13934426229508196
+        },
+        "participants": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "pred_count": 2,
+          "ref_count": 2
+        },
+        "decisions": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "matched": 0,
+          "pred_count": 0,
+          "ref_count": 0
+        },
+        "open_questions": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "matched": 0,
+          "pred_count": 2,
+          "ref_count": 1
+        },
+        "deadlines": {
+          "task_precision": 1.0,
+          "task_recall": 1.0,
+          "task_f1": 1.0,
+          "deadline_accuracy": 0.0,
+          "matched": 0
+        }
+      },
+      "id": "dialogsum_0366"
+    }
+  ]
+}

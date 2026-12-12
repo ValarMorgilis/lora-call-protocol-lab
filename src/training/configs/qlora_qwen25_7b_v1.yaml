@@ -1,0 +1,32 @@
+# QLoRA-конфиг: Qwen2.5-7B-Instruct → «расшифровка звонка → структурированный протокол»
+# Версия v1 (базовый прогон). Изменения параметров = новая версия файла (v2, ...) —
+# история конфигов хранится в git вместе с результатами.
+
+model:
+  path: "D:\\LLM\\LLM_models\\Qwen2.5-7B-Instruct"   # локальные safetensors (скачаны 2026-12-11)
+  gpu: 0                       # какая карта под обучение (вторая остаётся свободной)
+  max_length: 2048             # токенов на пример; при нехватке VRAM — 1024
+
+data:
+  train: "D:\\LLM\\data\\lora-lab\\dataset\\train.jsonl"   # alpaca-формат (build_dataset.py)
+  eval: "D:\\LLM\\data\\lora-lab\\dataset\\eval.jsonl"
+  system_prompt: "Ты — ассистент, составляющий структурированный протокол звонка по расшифровке."
+
+lora:
+  r: 16                  # ранг адаптера (16–64 по плану; начинаем с 16)
+  alpha: 32              # = 2r
+  dropout: 0.05
+  target_modules: all-linear   # все linear-слои (q/k/v/o, gate/up/down)
+
+training:
+  epochs: 2              # 1–3 по плану; smoke-прогон переопределяет
+  learning_rate: 2.0e-4
+  batch_size: 1          # на пример
+  grad_accum: 8          # эффективный батч = 8 (по плану 8–16)
+  warmup_ratio: 0.03
+  weight_decay: 0.01
+  seed: 42
+  logging_every: 5       # шагов между логами loss
+
+output:
+  dir: "D:\\LLM\\data\\lora-lab\\adapters\\qwen25_7b_v1"   # адаптер + логи прогона

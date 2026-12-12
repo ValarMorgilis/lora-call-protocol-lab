@@ -1,0 +1,101 @@
+{
+  "threshold": 0.5,
+  "aggregate": {
+    "n_examples": 99,
+    "json_valid_rate": 0.0,
+    "schema_ok_rate": 0.0,
+    "fields": {}
+  },
+  "per_example_head": [
+    {
+      "json_valid": false,
+      "schema_ok": false,
+      "fields": {},
+      "errors": [
+        "не удалось распарсить JSON"
+      ],
+      "id": "duma_0355"
+    },
+    {
+      "json_valid": false,
+      "schema_ok": false,
+      "fields": {},
+      "errors": [
+        "не удалось распарсить JSON"
+      ],
+      "id": "dialogsum_0508"
+    },
+    {
+      "json_valid": false,
+      "schema_ok": false,
+      "fields": {},
+      "errors": [
+        "не удалось распарсить JSON"
+      ],
+      "id": "duma_0377"
+    },
+    {
+      "json_valid": false,
+      "schema_ok": false,
+      "fields": {},
+      "errors": [
+        "не удалось распарсить JSON"
+      ],
+      "id": "dialogsum_0355"
+    },
+    {
+      "json_valid": false,
+      "schema_ok": false,
+      "fields": {},
+      "errors": [
+        "не удалось распарсить JSON"
+      ],
+      "id": "dialogsum_0034"
+    },
+    {
+      "json_valid": false,
+      "schema_ok": false,
+      "fields": {},
+      "errors": [
+        "не удалось распарсить JSON"
+      ],
+      "id": "duma_0193"
+    },
+    {
+      "json_valid": false,
+      "schema_ok": false,
+      "fields": {},
+      "errors": [
+        "не удалось распарсить JSON"
+      ],
+      "id": "dialogsum_0086"
+    },
+    {
+      "json_valid": false,
+      "schema_ok": false,
+      "fields": {},
+      "errors": [
+        "не удалось распарсить JSON"
+      ],
+      "id": "taiga_dialogue_0014"
+    },
+    {
+      "json_valid": false,
+      "schema_ok": false,
+      "fields": {},
+      "errors": [
+        "не удалось распарсить JSON"
+      ],
+      "id": "dialogsum_0265"
+    },
+    {
+      "json_valid": false,
+      "schema_ok": false,
+      "fields": {},
+      "errors": [
+        "не удалось распарсить JSON"
+      ],
+      "id": "dialogsum_0366"
+    }
+  ]
+}

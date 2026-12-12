@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Веса и данные (живут вне репозитория: D:\LLM\...)
+*.safetensors
+*.bin
+*.pt
+adapter/
+checkpoints/
+dataset/
+generated/
+raw/
+
+# Секреты
+.env
+.hf_token
+*.token
