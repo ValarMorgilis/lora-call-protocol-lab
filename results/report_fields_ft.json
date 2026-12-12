@@ -8,7 +8,7 @@
       "deadlines": {
         "count": 99,
         "mean_task_f1": 0.6565656565656566,
-        "mean_deadline_accuracy": 0.050505050505050504
+        "mean_deadline_accuracy": 0.06060606060606061
       },
       "decisions": {
         "count": 99,
